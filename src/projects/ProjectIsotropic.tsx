@@ -14,7 +14,7 @@ export default () => <T t={{
           <li>sample the p-sphere, uniformly in the sense of the metric induced by the p-norm</li>
         </ol>
       </li>
-      <li>A distribution in n-dimensions {(math`n\geq 2`)} is isotropic in the p-norm if and only if its density is given by {math`\[ f(x) = \frac{1}{D} \exp\left( -\frac{d\,\|\mathbf{x}\|_p^p}{p\,b^p} \right) \]`} for some scale {math`b>0`}, where {math`D = \left(\frac{b^d}{2p} (\frac{p}{d})^{\frac{d}{p}} \Gamma(\frac{d}{p})\right)^n`}.
+      <li>A continuous distribution in n dimensions {(math`n\geq 2`)} with independent and identically distributed coordinates is isotropic in the p-norm if and only if its density is given by {math`\[ f(\mathbf{x}) = \frac{1}{D} \exp\left( -\frac{\|\mathbf{x}\|_p^p}{p\,b^p} \right) \]`} for some scale {math`b>0`}, where {math`D = \left(2\,b\,p^{\frac{1}{p}-1}\,\Gamma(\tfrac{1}{p})\right)^n`}.
         <br />
         This converges to a uniform distribution in {math`(-b, b)^n`} as {math`p\to\infty`}.
       </li>
@@ -34,7 +34,7 @@ export default () => <T t={{
           <li>muestrear la p-esfera, uniformemente en el sentido de la métrica inducida por la p-norma</li>
         </ol>
       </li>
-      <li>Una distribución en n-dimensiones {(math`n\geq 2`)} es isotrópica en la norma p si y solo si su densidad está dada por {math`\[ f(x) = \frac{1}{D} \exp\left( -\frac{d\,\|\mathbf{x}\|_p^p}{p\,b^p} \right) \]`} para alguna escala {math`b>0`}, donde {math`D = \left(\frac{b^d}{2p} (\frac{p}{d})^{\frac{d}{p}} \Gamma(\frac{d}{p})\right)^n`}.
+      <li>Una distribución continua en n dimensiones {(math`n\geq 2`)} con coordenadas independientes e idénticamente distribuidas es isotrópica en la norma p si y solo si su densidad está dada por {math`\[ f(\mathbf{x}) = \frac{1}{D} \exp\left( -\frac{\|\mathbf{x}\|_p^p}{p\,b^p} \right) \]`} para alguna escala {math`b>0`}, donde {math`D = \left(2\,b\,p^{\frac{1}{p}-1}\,\Gamma(\tfrac{1}{p})\right)^n`}.
         <br />
         Esto converge a una distribución uniforme en {math`(-b, b)^n`} cuando {math`p\to\infty`}.
       </li>
@@ -55,7 +55,7 @@ export default () => <T t={{
           <li>échantillonner la p-sphère, uniformément au sens de la métrique induite par la p-norme</li>
         </ol>
       </li>
-      <li>Une distribution en n-dimensions {(math`n\geq 2`)} est isotropique dans la norme p si et seulement si sa densité est donnée par {math`\[ f(x) = \frac{1}{D} \exp\left( -\frac{d\,\|\mathbf{x}\|_p^p}{p\,b^p} \right) \]`} pour une échelle {math`b>0`}, où {math`D = \left(\frac{b^d}{2p} (\frac{p}{d})^{\frac{d}{p}} \Gamma(\frac{d}{p})\right)^n`}.
+      <li>Une distribution continue en n dimensions {(math`n\geq 2`)} à coordonnées indépendantes et identiquement distribuées est isotropique dans la norme p si et seulement si sa densité est donnée par {math`\[ f(\mathbf{x}) = \frac{1}{D} \exp\left( -\frac{\|\mathbf{x}\|_p^p}{p\,b^p} \right) \]`} pour une échelle {math`b>0`}, où {math`D = \left(2\,b\,p^{\frac{1}{p}-1}\,\Gamma(\tfrac{1}{p})\right)^n`}.
         <br />
         Cela converge vers une distribution uniforme dans {math`(-b, b)^n`} lorsque {math`p\to\infty`}.
       </li>
@@ -75,7 +75,7 @@ export default () => <T t={{
           <li>aus der p-Einheitssphäre, gleichmäßig im Sinne der Metrik, die durch die p-Norm induziert wird, auswählen</li>
         </ol>
       </li>
-      <li>Eine Verteilung in n-Dimensionen {(math`n\geq 2`)} ist isotrop in der p-Norm, wenn und nur wenn ihre Dichte durch {math`\[ f(x) = \frac{1}{D} \exp\left( -\frac{d\,\|\mathbf{x}\|_p^p}{p\,b^p} \right) \]`} für eine Skala {math`b>0`} gegeben ist, wobei {math`D = \left(\frac{b^d}{2p} (\frac{p}{d})^{\frac{d}{p}} \Gamma(\frac{d}{p})\right)^n`}.
+      <li>Eine stetige Verteilung in n Dimensionen {(math`n\geq 2`)} mit unabhängigen und identisch verteilten Koordinaten ist isotrop in der p-Norm, wenn und nur wenn ihre Dichte durch {math`\[ f(\mathbf{x}) = \frac{1}{D} \exp\left( -\frac{\|\mathbf{x}\|_p^p}{p\,b^p} \right) \]`} für eine Skala {math`b>0`} gegeben ist, wobei {math`D = \left(2\,b\,p^{\frac{1}{p}-1}\,\Gamma(\tfrac{1}{p})\right)^n`}.
         <br />
         Dies konvergiert zu einer gleichmäßigen Verteilung in {math`(-b, b)^n`} für {math`p\to\infty`}.
       </li>

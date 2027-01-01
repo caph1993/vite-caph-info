@@ -64,7 +64,7 @@ export const publications: Publication[] = [
     title: 'Isotropic distributions in the p-norm',
     authors: 'Carlos Pinzón',
     venue: { en: 'Personal project', es: 'Proyecto personal', fr: 'Projet personnel', de: 'Persönliches Projekt' },
-    links: [scholar('7PzlFSSx8tAC')],
+    links: [{ href: 'https://hal.science/hal-04567089', text: paper }, scholar('7PzlFSSx8tAC')],
     summary: {
       en: 'How to generate random vectors on the unit sphere of the p-norm so that their direction is "uniform", and what "uniform" can mean there. I wrote it in my free time after finishing my PhD.',
       es: 'Cómo generar vectores aleatorios en la esfera unitaria de la norma p de modo que su dirección sea "uniforme", y qué puede significar "uniforme" en ese caso. Lo escribí en mi tiempo libre después de terminar el doctorado.',
