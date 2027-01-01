@@ -1,10 +1,13 @@
 import './css-global';
 import { RX } from './cpUtils';
 import HomeBody from './Home';
-import { LanguageSelector, LanguageSwitch } from './language'
+import { lang$, LanguageSelector } from './language'
+import { T, type Translated } from './i18n';
 import { themeButton } from './css-global/theme';
 
 import css from './App.module.css';
+
+lang$.subscribe(lang => document.documentElement.lang = lang.key);
 
 const route$ = new RX(window.location.hash);
 window.addEventListener('popstate', () => route$.set(window.location.hash));
@@ -13,10 +16,11 @@ const MainRouter = () => {
   const component = <div></div>;
   const router = async (route: string) => {
     switch (route) {
+      case '#!publications': return (await import('./Publications')).default;
       case '#!teaching': return (await import('./Teaching')).default;
       case '#!projects': return (await import('./Projects')).default;
       case '': return HomeBody;
-      default: return () => <><span>URL ${route} not found.</span><br /><a href="#">Go to the homepage</a></>;
+      default: return () => <><span>URL {route} not found.</span><br /><a href="#">Go to the homepage</a></>;
     }
   }
   route$.subscribe(async route => {
@@ -26,46 +30,25 @@ const MainRouter = () => {
   })
   setTimeout(() => {
     // Pre-cache possible next routes:
-    import('./Teaching');
+    import('./Publications');
     import('./Projects');
+    import('./Teaching');
   }, 500);
   return component;
 }
+
+const pages: [string, Translated][] = [
+  ['#', { en: 'Home', es: 'Inicio', fr: 'Accueil', de: 'Start' }],
+  ['#!publications', { en: 'Publications', es: 'Publicaciones', fr: 'Publications', de: 'Publikationen' }],
+  ['#!projects', { en: 'Projects', es: 'Proyectos', fr: 'Projets', de: 'Projekte' }],
+  ['#!teaching', { en: 'Teaching', es: 'Docencia', fr: 'Enseignement', de: 'Lehre' }],
+];
 
 let main = <div class={css.mainParent}>
   <div class={css.navbarParent}>
     <div class={css.navbarBody}>
       <div><LanguageSelector></LanguageSelector></div>
-      <div>
-        <a href="#">
-          <LanguageSwitch>
-            <span data-language="en">Home</span>
-            <span data-language="es">Inicio</span>
-            <span data-language="fr">Accueil</span>
-            <span data-language="de">Start</span>
-          </LanguageSwitch>
-        </a>
-      </div>
-      <div>
-        <a href="#!teaching">
-          <LanguageSwitch>
-            <span data-language="en">Teaching</span>
-            <span data-language="es">Cursos</span>
-            <span data-language="fr">Enseignement</span>
-            <span data-language="de">Unterrichte</span>
-          </LanguageSwitch>
-        </a>
-      </div>
-      <div>
-        <a href="#!projects">
-          <LanguageSwitch>
-            <span data-language="en">Projects</span>
-            <span data-language="es">Proyectos</span>
-            <span data-language="fr">Projets</span>
-            <span data-language="de">Projekte</span>
-          </LanguageSwitch>
-        </a>
-      </div>
+      {pages.map(([href, t]) => <div><a href={href}><T t={t} /></a></div>)}
       {/* <div>
         <a href="./wiki">
           <img class={css.navbarIconWiki} src="/icons/icon-wiki.png" alt="wiki" />

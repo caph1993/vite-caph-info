@@ -1,27 +1,74 @@
-.card{
+.h1 {
+  text-align: center;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(11.5em, 100%), 1fr));
+  gap: 1em;
+}
+
+.card {
   border: 1px solid #ccc;
   border-radius: 8px;
-  padding: 16px;
-  margin: 16px;
-  text-align: center;
-  cursor: pointer;
+  padding: 0.5em 1em;
 }
-.card:hover{
-  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-  transform: scale(1.02);
-  transition: transform 0.2s, box-shadow 0.2s;
+
+.card,
+.card:visited,
+.card:hover {
+  color: inherit;
 }
-.card >div> img{
-  margin:auto;
-  max-width: min(10em, 80vw);
-  height: auto;
+
+.card::after {
+  display: none;
+}
+
+.card:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.card>h3 {
+  color: var(--color-link);
+  margin: 0.5em 0;
+}
+
+.card>p {
+  margin: 0.5em 0;
+}
+
+.card>img {
+  display: block;
+  height: 6em;
+  margin: 0.5em auto;
   border-radius: 4px;
 }
-.card >div> img:hover{
-  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-  transform: scale(1.02);
-  transition: transform 0.2s, box-shadow 0.2s;
+
+.project {
+  margin-bottom: 1.5em;
 }
-.cardDescription{
-  cursor: default;
+
+.project>h3 {
+  margin-bottom: 0.2em;
+}
+
+.project>p {
+  margin: 0.3em 0;
+}
+
+.project>img {
+  display: block;
+  max-width: min(10em, 80vw);
+  margin: 0.5em auto;
+}
+
+.when {
+  font-weight: normal;
+  padding-left: 0.5em;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5em;
 }
