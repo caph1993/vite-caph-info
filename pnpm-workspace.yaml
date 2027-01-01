@@ -1,0 +1,4 @@
+# pnpm stops if a dependency wants to run an install script and it is not listed here.
+# The build works without the one of esbuild.
+allowBuilds:
+  esbuild: false
